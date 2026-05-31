@@ -1,0 +1,434 @@
+/* ============================================================
+   3D翻页相册样式
+   包括相册封面、照片页面、封底样式
+   ============================================================ */
+
+/* ----- 相册容器 ----- */
+.album-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  padding: 20px;
+  z-index: 10;
+  position: relative;
+  animation: fadeInUp 0.8s ease-out;
+}
+
+/* ----- 相册标题 ----- */
+.album-title {
+  font-size: 28px;
+  color: var(--pink-dark);
+  text-align: center;
+  text-shadow: 0 2px 10px rgba(255, 133, 162, 0.3);
+  animation: heartbeat 3s ease-in-out infinite;
+  letter-spacing: 3px;
+}
+
+/* ----- 翻页书包装器 ----- */
+.flipbook-wrapper {
+  display: flex;
+  justify-content: center;
+  filter: drop-shadow(0 10px 30px rgba(180, 100, 140, 0.3));
+}
+
+/* ============================================================
+   通用页面样式
+   ============================================================ */
+.book-page {
+  background: linear-gradient(
+    135deg,
+    #fff8f9 0%,
+    #fff0f3 30%,
+    #fef5ff 70%,
+    #fff8f9 100%
+  );
+  border-left: 1px solid rgba(255, 182, 193, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+}
+
+/* ----- 页面纹理效果 ----- */
+.book-page::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 30% 20%, rgba(255, 182, 193, 0.08) 0%, transparent 50%),
+    radial-gradient(circle at 70% 80%, rgba(180, 136, 192, 0.06) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+/* ============================================================
+   封面页
+   ============================================================ */
+.cover-page {
+  background: linear-gradient(
+    160deg,
+    #ffe0e8 0%,
+    #ffd1dc 15%,
+    #f8d8e8 30%,
+    #f0d8f0 50%,
+    #f8d8e8 70%,
+    #ffd1dc 85%,
+    #ffe0e8 100%
+  );
+}
+
+.cover-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 30px 20px;
+  text-align: center;
+  height: 100%;
+}
+
+.cover-heart {
+  font-size: 60px;
+  animation: heartbeat 2s ease-in-out infinite;
+}
+
+.cover-title {
+  font-family: 'ZCOOL XiaoWei', serif;
+  font-size: 32px;
+  color: var(--pink-dark);
+  letter-spacing: 6px;
+  text-shadow: 0 2px 8px rgba(231, 84, 128, 0.2);
+}
+
+.cover-subtitle {
+  font-family: 'Dancing Script', cursive;
+  font-size: 20px;
+  color: var(--purple);
+  letter-spacing: 3px;
+  margin-top: -8px;
+}
+
+.cover-desc {
+  font-size: 14px;
+  color: var(--text-secondary);
+  line-height: 2;
+  margin-top: 8px;
+}
+
+.cover-flower {
+  font-size: 40px;
+  animation: float 3s ease-in-out infinite;
+}
+
+.cover-decor {
+  font-size: 16px;
+  color: var(--pink);
+  letter-spacing: 10px;
+  opacity: 0.7;
+}
+
+.cover-count {
+  font-size: 12px;
+  color: var(--text-secondary);
+  background: rgba(255, 182, 193, 0.2);
+  padding: 4px 16px;
+  border-radius: 12px;
+  margin-top: 8px;
+}
+
+/* ============================================================
+   照片页面
+   ============================================================ */
+.photo-page-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 15px;
+  height: 100%;
+  width: 100%;
+  position: relative;
+}
+
+/* ----- 照片边框容器 ----- */
+.photo-frame {
+  position: relative;
+  width: 85%;
+  aspect-ratio: 4 / 3;
+  max-height: 55%;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow:
+    0 4px 15px rgba(180, 100, 140, 0.2),
+    inset 0 0 0 3px rgba(255, 255, 255, 0.5);
+}
+
+.album-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+/* 鼠标悬停时照片微微放大 */
+.photo-frame:hover .album-photo {
+  transform: scale(1.05);
+}
+
+/* 照片装饰边框 */
+.photo-border {
+  position: absolute;
+  inset: 0;
+  border: 2px solid rgba(255, 182, 193, 0.3);
+  border-radius: 8px;
+  pointer-events: none;
+}
+
+/* ----- 诗句展示 ----- */
+.poem-box {
+  position: relative;
+  text-align: center;
+  padding: 8px 12px;
+  background: rgba(255, 255, 255, 0.4);
+  border-radius: 12px;
+  border: 1px solid rgba(255, 182, 193, 0.2);
+  max-width: 90%;
+}
+
+.poem-decor {
+  font-size: 14px;
+  color: var(--pink);
+  opacity: 0.5;
+}
+
+.poem-decor.poem-end {
+  text-align: right;
+}
+
+.poem-text {
+  font-size: 13px;
+  color: var(--text-primary);
+  line-height: 1.8;
+  white-space: pre-line;
+  font-style: italic;
+}
+
+/* ----- 时间戳 ----- */
+.photo-timestamp {
+  font-size: 10px;
+  color: var(--text-secondary);
+  opacity: 0.6;
+  margin-top: auto;
+}
+
+/* ----- 删除按钮 ----- */
+.delete-photo-btn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 28px;
+  height: 28px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(4px);
+  cursor: pointer;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.3s ease, transform 0.2s ease;
+  z-index: 5;
+}
+
+.photo-page-content:hover .delete-photo-btn {
+  opacity: 1;
+}
+
+.delete-photo-btn:hover {
+  transform: scale(1.2);
+  background: rgba(255, 150, 150, 0.8);
+}
+
+/* 不同页面色调微调 - 让每页有微妙的变化 */
+.photo-page-0 {
+  background: linear-gradient(135deg, #fff8f9 0%, #fff0f3 50%, #fef5ff 100%);
+}
+.photo-page-1 {
+  background: linear-gradient(135deg, #fef5ff 0%, #fff8f9 50%, #fff0f3 100%);
+}
+.photo-page-2 {
+  background: linear-gradient(135deg, #fff3f6 0%, #fef5ff 50%, #fff8f9 100%);
+}
+.photo-page-3 {
+  background: linear-gradient(135deg, #fef7fa 0%, #fff3f6 50%, #fef5ff 100%);
+}
+
+/* ============================================================
+   封底页
+   ============================================================ */
+.back-cover-page {
+  background: linear-gradient(
+    160deg,
+    #ffe0e8 0%,
+    #f0d8f0 30%,
+    #f8d8e8 50%,
+    #f0d8f0 70%,
+    #ffe0e8 100%
+  );
+}
+
+.back-cover-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  padding: 30px 20px;
+  text-align: center;
+  height: 100%;
+}
+
+.back-heart {
+  font-size: 50px;
+  animation: heartbeat 2.5s ease-in-out infinite;
+}
+
+.back-text {
+  font-size: 16px;
+  color: var(--text-primary);
+  line-height: 2.2;
+}
+
+.back-decor {
+  font-size: 18px;
+  letter-spacing: 10px;
+  opacity: 0.7;
+}
+
+/* ----- 封底添加按钮 ----- */
+.add-more-btn {
+  padding: 10px 24px;
+  border: 2px solid var(--pink);
+  border-radius: 25px;
+  background: rgba(255, 255, 255, 0.5);
+  color: var(--pink-dark);
+  font-size: 15px;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(5px);
+}
+
+.add-more-btn:hover {
+  background: var(--pink);
+  color: white;
+  box-shadow: 0 4px 20px rgba(255, 133, 162, 0.4);
+  transform: translateY(-2px);
+}
+
+/* ============================================================
+   翻页控制按钮
+   ============================================================ */
+.page-controls {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  z-index: 20;
+}
+
+.page-nav-btn {
+  padding: 8px 18px;
+  border: 2px solid rgba(255, 133, 162, 0.3);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.4);
+  backdrop-filter: blur(8px);
+  color: var(--pink-dark);
+  font-size: 14px;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.page-nav-btn:hover:not(:disabled) {
+  background: rgba(255, 182, 193, 0.3);
+  border-color: var(--pink);
+  box-shadow: 0 2px 12px rgba(255, 133, 162, 0.3);
+}
+
+.page-nav-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.page-indicator {
+  font-size: 13px;
+  color: var(--text-secondary);
+  min-width: 100px;
+  text-align: center;
+}
+
+/* ============================================================
+   空相册提示
+   ============================================================ */
+.empty-album-hint {
+  text-align: center;
+  color: var(--text-secondary);
+  font-size: 16px;
+  line-height: 2;
+  padding: 40px;
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 16px;
+  border: 1px dashed rgba(255, 182, 193, 0.3);
+}
+
+/* ============================================================
+   移动端适配
+   ============================================================ */
+@media (max-width: 640px) {
+  .album-title {
+    font-size: 22px;
+    letter-spacing: 2px;
+  }
+
+  .cover-title {
+    font-size: 24px;
+    letter-spacing: 4px;
+  }
+
+  .cover-heart {
+    font-size: 44px;
+  }
+
+  .cover-subtitle {
+    font-size: 16px;
+  }
+
+  .photo-frame {
+    width: 90%;
+    max-height: 50%;
+  }
+
+  .poem-text {
+    font-size: 11px;
+    line-height: 1.6;
+  }
+
+  .album-container {
+    padding: 12px;
+    gap: 14px;
+  }
+
+  .page-nav-btn {
+    padding: 6px 14px;
+    font-size: 12px;
+  }
+
+  .back-text {
+    font-size: 14px;
+  }
+}

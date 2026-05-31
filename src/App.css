@@ -1,0 +1,197 @@
+/* ============================================================
+   App 主组件样式
+   首页和相册页的布局
+   ============================================================ */
+
+/* ----- 应用根容器 ----- */
+.app {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow-x: hidden;
+}
+
+/* ============================================================
+   首页视图
+   ============================================================ */
+.home-view {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  width: 100%;
+  padding: 40px 20px;
+  gap: 30px;
+}
+
+/* ----- 标题区域 ----- */
+.hero-section {
+  text-align: center;
+  animation: fadeInUp 1s ease-out;
+}
+
+.hero-title {
+  font-size: 42px;
+  color: var(--pink-dark);
+  letter-spacing: 4px;
+  text-shadow: 0 2px 15px rgba(255, 133, 162, 0.3);
+  line-height: 1.4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.title-icon {
+  display: inline-block;
+  animation: heartbeat 2s ease-in-out infinite;
+  font-size: 36px;
+}
+
+.hero-subtitle {
+  font-family: 'Dancing Script', cursive;
+  font-size: 24px;
+  color: var(--purple);
+  margin-top: 4px;
+  letter-spacing: 4px;
+  opacity: 0.8;
+}
+
+.hero-desc {
+  margin-top: 16px;
+  font-size: 15px;
+  color: var(--text-secondary);
+  line-height: 1.8;
+  animation: fadeInUp 1.2s ease-out;
+}
+
+/* ----- 查看相册按钮 ----- */
+.view-album-btn {
+  padding: 12px 32px;
+  border: 2px solid var(--purple-light);
+  border-radius: 25px;
+  background: rgba(255, 255, 255, 0.4);
+  backdrop-filter: blur(8px);
+  color: var(--purple-dark);
+  font-size: 16px;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  z-index: 10;
+  animation: fadeInUp 1.4s ease-out;
+}
+
+.view-album-btn:hover {
+  background: rgba(200, 160, 220, 0.3);
+  border-color: var(--purple);
+  box-shadow: 0 4px 20px rgba(176, 136, 192, 0.3);
+  transform: translateY(-2px);
+}
+
+/* ----- 底部版权 ----- */
+.home-footer {
+  margin-top: auto;
+  padding: 20px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--text-secondary);
+  opacity: 0.6;
+  animation: fadeInUp 1.6s ease-out;
+}
+
+/* ============================================================
+   相册视图
+   ============================================================ */
+.album-view {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  min-height: 100vh;
+  padding: 20px;
+  gap: 20px;
+}
+
+/* ----- 返回首页按钮 ----- */
+.back-home-btn {
+  padding: 10px 24px;
+  border: 1.5px solid rgba(255, 133, 162, 0.3);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.35);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: var(--text-secondary);
+  font-size: 14px;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  z-index: 20;
+  margin-bottom: 20px;
+}
+
+.back-home-btn:hover {
+  background: rgba(255, 182, 193, 0.25);
+  border-color: var(--pink);
+  color: var(--pink-dark);
+  transform: translateY(-1px);
+}
+
+/* ============================================================
+   移动端适配
+   ============================================================ */
+@media (max-width: 640px) {
+  .hero-title {
+    font-size: 30px;
+    letter-spacing: 2px;
+  }
+
+  .title-icon {
+    font-size: 26px;
+  }
+
+  .hero-subtitle {
+    font-size: 18px;
+  }
+
+  .hero-desc {
+    font-size: 13px;
+  }
+
+  .home-view {
+    padding: 30px 16px;
+    gap: 20px;
+  }
+
+  .view-album-btn {
+    padding: 10px 24px;
+    font-size: 14px;
+  }
+
+  .album-view {
+    padding: 12px;
+    gap: 14px;
+  }
+
+  .back-home-btn {
+    padding: 8px 18px;
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 380px) {
+  .hero-title {
+    font-size: 26px;
+  }
+
+  .hero-subtitle {
+    font-size: 16px;
+  }
+}

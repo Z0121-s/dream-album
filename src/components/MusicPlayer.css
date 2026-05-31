@@ -1,0 +1,120 @@
+/* ============================================================
+   音乐播放器样式 - 悬浮右下角
+   ============================================================ */
+
+.music-player {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.music-file-input {
+  display: none;
+}
+
+/* ----- 音乐控制按钮 ----- */
+.music-toggle-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 50px;
+  height: 50px;
+  border: 2px solid rgba(255, 133, 162, 0.35);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: var(--shadow-soft);
+  padding: 0;
+}
+
+.music-toggle-btn:hover {
+  transform: scale(1.1);
+  border-color: rgba(255, 133, 162, 0.7);
+  box-shadow: var(--shadow-strong);
+}
+
+.music-toggle-btn:active {
+  transform: scale(0.95);
+}
+
+/* ----- 播放中状态 ----- */
+.music-player.playing .music-toggle-btn {
+  border-color: rgba(255, 133, 162, 0.7);
+  background: rgba(255, 200, 220, 0.35);
+  animation: glowPulse 3s ease-in-out infinite;
+}
+
+/* ----- 音符图标 ----- */
+.music-icon {
+  font-size: 20px;
+  line-height: 1;
+  transition: transform 0.3s ease;
+}
+
+.music-icon.spin {
+  animation: rotate 4s linear infinite;
+}
+
+@keyframes rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* ----- 播放指示器 ----- */
+.play-indicator {
+  font-size: 14px;
+  color: var(--pink-dark);
+  font-weight: bold;
+}
+
+/* ----- 音乐名称标签 ----- */
+.music-name {
+  font-size: 11px;
+  color: var(--text-secondary);
+  background: rgba(255, 255, 255, 0.5);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  padding: 3px 8px;
+  border-radius: 10px;
+  white-space: nowrap;
+  max-width: 100px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ----- 上传提示 ----- */
+.music-hint {
+  font-size: 11px;
+  color: var(--text-secondary);
+  opacity: 0.7;
+  white-space: nowrap;
+}
+
+/* ----- 移动端适配 ----- */
+@media (max-width: 640px) {
+  .music-player {
+    bottom: 16px;
+    right: 16px;
+  }
+
+  .music-toggle-btn {
+    width: 44px;
+    height: 44px;
+  }
+
+  .music-icon {
+    font-size: 18px;
+  }
+
+  .music-hint {
+    display: none; /* 移动端隐藏文字提示 */
+  }
+}

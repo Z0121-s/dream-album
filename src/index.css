@@ -1,0 +1,106 @@
+/* ============================================================
+   梦幻AI相册 - 全局样式
+   粉色紫色主题，温柔浪漫风格
+   ============================================================ */
+
+/* ----- CSS 变量：统一配色 ----- */
+:root {
+  --pink-light: #ffb6c1;       /* 浅粉色 */
+  --pink: #ff85a2;             /* 主粉色 */
+  --pink-dark: #e75480;        /* 深粉色 */
+  --purple-light: #d4b8d9;     /* 浅紫色 */
+  --purple: #b088c0;           /* 主紫色 */
+  --purple-dark: #7b5ea7;      /* 深紫色 */
+  --white-soft: #fff5f7;       /* 柔和白色 */
+  --text-primary: #5d3a4a;     /* 主文字色 */
+  --text-secondary: #8b6b7a;   /* 次要文字色 */
+  --shadow-soft: 0 4px 20px rgba(231, 84, 128, 0.2);
+  --shadow-strong: 0 8px 40px rgba(231, 84, 128, 0.3);
+}
+
+/* ----- 全局重置 ----- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow-x: hidden;
+  /* 渐变背景：从柔白到浅粉 */
+  background: linear-gradient(135deg, #fff5f7 0%, #fce4ec 30%, #f3e5f5 70%, #fce4ec 100%);
+  font-family: 'ZCOOL XiaoWei', '楷体', 'KaiTi', serif;
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+}
+
+/* ----- 滚动条美化 ----- */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(255, 182, 193, 0.1);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(231, 84, 128, 0.3);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(231, 84, 128, 0.5);
+}
+
+/* ----- 全局动画关键帧 ----- */
+
+/* 淡入上浮 */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 心跳脉冲 */
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  15% { transform: scale(1.15); }
+  30% { transform: scale(1); }
+  45% { transform: scale(1.1); }
+  60% { transform: scale(1); }
+}
+
+/* 浮动 */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+/* 闪烁 */
+@keyframes sparkle {
+  0%, 100% { opacity: 0.3; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
+
+/* 旋转 */
+@keyframes rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* 光晕扩散 */
+@keyframes glowPulse {
+  0%, 100% { box-shadow: 0 0 20px rgba(255, 133, 162, 0.3); }
+  50% { box-shadow: 0 0 50px rgba(255, 133, 162, 0.6); }
+}
